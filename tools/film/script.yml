@@ -1,10 +1,11 @@
 title: Teaching a one-megabyte model
 voice: alba
 pace: 0.9
-look: { bk: ".2", bg: "#FBF3E0", ink: "#241A0C", dim: "#7A6A50", acc: "#B86A00", good: "#0E7268", bad: "#B23A1E", panel: "#FFFFFF", head: "Onest", mono: "Martian Mono" }
+look: { bk: ".09", bg: "#FBF3E0", ink: "#241A0C", dim: "#7A6A50", acc: "#B86A00", good: "#0E7268", bad: "#B23A1E", panel: "#FFFFFF", head: "Onest", mono: "Martian Mono" }
 scenes:
   - h: Three million parcels
     shot: shelf
+    play: swing
     say: ["There are more than three million models on the Hugging Face Hub.", "Most of them are far too big to really understand.", "So I made one that isn't. It's one megabyte, and it works at a parcel depot.", "Let's teach it something."]
     show: [{ at: 2, title: "Teaching a one-megabyte model", s: "Every number comes from a real run" }]
   - h: What's in the box
@@ -29,7 +30,7 @@ scenes:
     say: ["And it works. From about a quarter of the draws being right, to sixty-four percent.", "But look at what happens if I start too early.", "Same recipe. This time the model hardly ever gets one right.", "All eight attempts get zero points, nobody is better than the average, and there's nothing to learn from.", "So if your reinforcement learning does nothing, check that first."]
     show: [{ at: 0, plot: [[10, 30.3], [20, 24.7], [30, 29.4], [40, 36.2], [50, 40.3], [60, 35.6], [70, 52.8], [80, 53.7], [90, 54.7], [100, 50.9], [110, 60.3], [120, 64.4]], xmax: 120, xl: "steps", yl: "draws right, %" }, { at: 1, plot: [[10, 30.3], [20, 24.7], [30, 29.4], [40, 36.2], [50, 40.3], [60, 35.6], [70, 52.8], [80, 53.7], [90, 54.7], [100, 50.9], [110, 60.3], [120, 64.4]], plot2: [[10, 0.3], [20, 0.6], [30, 1.3], [40, 0.3], [50, 1.9], [60, 0.3], [70, 0.3], [80, 0.9], [90, 0.3], [100, 0.3], [110, 0.9], [120, 0]], names: ["started after 80 steps", "started after 30"], xmax: 120, xl: "steps", yl: "draws right, %" }]
   - h: The silent mistake
-    say: ["Now for my favorite mistake.", "Same model, same ninety-six questions. The only thing I change is the format around them.", "With the model's own chat template, every single answer is right.", "With a homemade one, that looks perfectly fine, zero. And there's no error message."]
+    say: ["Now for my favourite mistake.", "Same model, same ninety-six questions. The only thing I change is the format around them.", "With the model's own chat template, every single answer is right.", "With a homemade one, that looks perfectly fine, zero. And there's no error message."]
     show: [{ at: 1, code: "<|user|>3 kg to Oslo<|end|><|assistant|>\n\nUser: 3 kg to Oslo\nAssistant:" }, { at: 2, bars: [["Its own template", 96, good]], max: 96, unit: " of 96" }, { at: 3, bars: [["Its own template", 96, good], ["Homemade", 0, bad]], max: 96, unit: " of 96" }]
   - h: Make it smaller
     shot: scale
@@ -37,5 +38,6 @@ scenes:
     show: [{ at: 1, big: "8 → 4 bits", s: "every price still right" }, { at: 2, big: "2 bits", s: "2% right" }]
   - h: Back on the shelf
     shot: shelf
+    play: swing
     say: ["And then it goes back on the shelf, with a card that also says what it can't do.", "Ask it about a ninth city, and it will give you a wrong price with total confidence.", "Everything you've just seen is in the guide, and it all runs on a laptop.", "Thanks for watching."]
     show: [{ at: 2, title: "Hugging Face, the guide", s: "divine-benevolence.github.io/huggingface" }]

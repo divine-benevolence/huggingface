@@ -1,12 +1,12 @@
 WEBVTT
 
-00:00:01.300 --> 00:00:04.960
+00:00:01.300 --> 00:00:04.010
 There are more than three million models on the Hugging Face Hub.
 
-00:00:05.030 --> 00:00:08.170
+00:00:04.330 --> 00:00:06.590
 Most of them are far too big to really understand.
 
-00:00:08.690 --> 00:00:11.980
+00:00:06.950 --> 00:00:11.980
 So I made one that isn't. It's one megabyte, and it works at a parcel depot.
 
 00:00:12.510 --> 00:00:13.714
@@ -15,13 +15,13 @@ Let's teach it something.
 00:00:15.314 --> 00:00:17.424
 Here's what you get when you download a model.
 
-00:00:17.844 --> 00:00:22.733
+00:00:17.844 --> 00:00:23.661
 A config, which is the shape. The weights, which are just numbers. A tokenizer.
 
-00:00:22.733 --> 00:00:26.694
+00:00:23.661 --> 00:00:28.374
 A chat template. A note on when to stop. And a card, for people.
 
-00:00:27.144 --> 00:00:32.300
+00:00:28.624 --> 00:00:32.300
 That's it. A model with four hundred billion weights is packed the same way.
 
 00:00:33.900 --> 00:00:37.350
@@ -51,13 +51,13 @@ right, word for word.
 00:01:04.299 --> 00:01:07.027
 That took a few seconds, on a normal processor.
 
-00:01:08.627 --> 00:01:10.237
+00:01:08.627 --> 00:01:09.227
 Next, a bad habit.
 
-00:01:10.357 --> 00:01:14.875
+00:01:09.427 --> 00:01:14.599
 Say half of the examples end with a sentence nobody needs, like, the ship left
 
-00:01:14.875 --> 00:01:16.787
+00:01:14.599 --> 00:01:16.787
 on time. The model picks that up.
 
 00:01:17.087 --> 00:01:21.227
@@ -106,7 +106,7 @@ there's nothing to learn from.
 So if your reinforcement learning does nothing, check that first.
 
 00:02:10.574 --> 00:02:12.134
-Now for my favorite mistake.
+Now for my favourite mistake.
 
 00:02:12.364 --> 00:02:16.725
 Same model, same ninety-six questions. The only thing I change is the format
@@ -114,13 +114,13 @@ Same model, same ninety-six questions. The only thing I change is the format
 00:02:16.725 --> 00:02:17.414
 around them.
 
-00:02:17.734 --> 00:02:22.434
+00:02:17.734 --> 00:02:21.034
 With the model's own chat template, every single answer is right.
 
-00:02:22.734 --> 00:02:26.897
+00:02:21.384 --> 00:02:26.765
 With a homemade one, that looks perfectly fine, zero. And there's no error
 
-00:02:26.897 --> 00:02:27.347
+00:02:26.765 --> 00:02:27.347
 message.
 
 00:02:28.947 --> 00:02:33.447
