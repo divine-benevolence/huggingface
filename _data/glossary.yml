@@ -1,0 +1,52 @@
+- {"t": "Repository", "d": "A folder with a Git history on the Hub: a model, a dataset or a Space.", "u": "/01_hub", "a": ["repositories"]}
+- {"t": "Revision", "d": "One state of a repository: a branch, a tag, or a commit hash. Only the hash never moves.", "u": "/01_hub"}
+- {"t": "Bucket", "d": "Mutable storage on the Hub without a history, for checkpoints and logs.", "u": "/01_hub", "a": ["buckets"]}
+- {"t": "Fine-grained token", "d": "A password for programs that may only do certain things.", "u": "/01_hub"}
+- {"t": "config.json", "d": "The shape of a model: architecture, width, number of layers.", "u": "/02_files"}
+- {"t": "generation_config.json", "d": "The maker's defaults for generating: when to stop, how to draw.", "u": "/02_files"}
+- {"t": "safetensors", "d": "A file format for tensors: a list, and then only numbers. Nothing in it can be executed.", "u": "/03_safetensors"}
+- {"t": "Pickle", "d": "Python's format for objects. Opening such a file can run any code.", "u": "/03_safetensors"}
+- {"t": "Memory mapping", "d": "A file becomes part of the address space. The operating system fetches only what is looked at.", "u": "/03_safetensors", "a": ["mapped into memory"]}
+- {"t": "Xet", "d": "The storage behind the Hub. It cuts files into chunks and keeps each only once.", "u": "/04_moving"}
+- {"t": "Content-defined chunking", "d": "Cutting a file where its content has a certain pattern, so that an insertion does not shift all the cuts.", "u": "/04_moving"}
+- {"t": "Deduplication", "d": "Storing and sending the same piece only once.", "u": "/04_moving"}
+- {"t": "Model card", "d": "The README of a model: origin, licence, purpose, results, weaknesses.", "u": "/05_trust", "a": ["model cards"]}
+- {"t": "Gated model", "d": "A model that asks for consent or data before the download.", "u": "/05_trust"}
+- {"t": "Open weights", "d": "The weights may be downloaded. Data and training code need not be open.", "u": "/05_trust"}
+- {"t": "Token", "d": "A piece of text with a number of its own: a word, a part of one, or a single byte.", "u": "/06_tokenizers", "a": ["tokens"]}
+- {"t": "Tokenizer", "d": "Turns text into numbers and back, with rules learned from text.", "u": "/06_tokenizers"}
+- {"t": "BPE", "d": "Byte pair encoding: the most frequent pair is joined, again and again.", "u": "/06_tokenizers"}
+- {"t": "Special token", "d": "A token that ordinary text cannot produce, for instance the end of an answer.", "u": "/06_tokenizers", "a": ["special tokens"]}
+- {"t": "Chat template", "d": "A small program that turns messages into the exact text a model was trained with.", "u": "/07_chat", "a": ["chat templates"]}
+- {"t": "Generation prompt", "d": "The marker that says: now the assistant speaks.", "u": "/07_chat"}
+- {"t": "Auto class", "d": "A class that chooses the right model class from the config.", "u": "/08_models", "a": ["Auto classes"]}
+- {"t": "Head", "d": "The last layer, which depends on the task.", "u": "/08_models"}
+- {"t": "Logits", "d": "The raw scores for all tokens, before they become probabilities.", "u": "/09_generate"}
+- {"t": "Greedy decoding", "d": "Always taking the most likely token.", "u": "/09_generate", "a": ["greedy"]}
+- {"t": "Temperature", "d": "A divisor for the scores. Small means decided, large means adventurous.", "u": "/09_generate"}
+- {"t": "KV cache", "d": "Stored keys and values of all previous tokens, so that they are not computed again.", "u": "/09_generate"}
+- {"t": "Speculative decoding", "d": "A small model proposes several tokens, the large one checks them in one go.", "u": "/09_generate"}
+- {"t": "Embedding", "d": "A text as a point in space. Close means similar.", "u": "/10_pipelines", "a": ["embeddings"]}
+- {"t": "Processor", "d": "The preparation for pictures and sound, the counterpart of the tokenizer.", "u": "/10_pipelines"}
+- {"t": "Arrow", "d": "A format for tables in columns that can be mapped into memory.", "u": "/11_datasets"}
+- {"t": "Streaming", "d": "Reading a dataset row by row without downloading it.", "u": "/11_datasets"}
+- {"t": "Shuffle buffer", "d": "A small store from which rows are drawn at random while a stream refills it.", "u": "/11_datasets"}
+- {"t": "Collator", "d": "Turns a list of examples into one batch of equal length.", "u": "/12_trainer"}
+- {"t": "Label mask", "d": "The value −100 in the labels: this position does not count for the loss.", "u": "/12_trainer"}
+- {"t": "Gradient accumulation", "d": "Adding up the gradients of several small batches before a step.", "u": "/12_trainer"}
+- {"t": "LoRA", "d": "Training a thin product of two matrices beside each frozen weight.", "u": "/13_peft"}
+- {"t": "Adapter", "d": "The small file with the trained part, to be used with its base model.", "u": "/13_peft", "a": ["adapters"]}
+- {"t": "QLoRA", "d": "LoRA on a base model that lies in 4 bits.", "u": "/13_peft"}
+- {"t": "SFT", "d": "Supervised fine-tuning: imitating good answers.", "u": "/14_trl"}
+- {"t": "DPO", "d": "Direct preference optimization: learning from pairs of a better and a worse answer.", "u": "/14_trl"}
+- {"t": "GRPO", "d": "Several attempts per question; what beats the average of the group becomes more likely.", "u": "/14_trl"}
+- {"t": "Reward", "d": "A number that says how good an answer was, computed by a program or a model.", "u": "/14_trl"}
+- {"t": "device_map", "d": "Which layer lies on which device: GPU, main memory or disk.", "u": "/15_accelerate"}
+- {"t": "FSDP", "d": "Fully sharded data parallel: every GPU keeps only a part of weights and gradients.", "u": "/15_accelerate"}
+- {"t": "Meta device", "d": "A place for tensors that have a shape but no memory.", "u": "/15_accelerate"}
+- {"t": "GGUF", "d": "The file format of llama.cpp: everything in a single file, usually quantized.", "u": "/16_quantize"}
+- {"t": "Continuous batching", "d": "After every step, finished requests leave the batch and new ones join.", "u": "/17_serving"}
+- {"t": "Inference Providers", "d": "One address for models that run at several companies, billed per token.", "u": "/17_serving"}
+- {"t": "Space", "d": "A repository with an app that runs on the Hub.", "u": "/18_publish", "a": ["Spaces"]}
+- {"t": "ZeroGPU", "d": "A GPU that a Space gets only for the seconds a function runs.", "u": "/18_publish"}
+- {"t": "Job", "d": "A script in a container on rented hardware, billed by the minute.", "u": "/18_publish", "a": ["Jobs"]}

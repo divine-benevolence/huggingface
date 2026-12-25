@@ -1,0 +1,18 @@
+{
+ "Rv": "/o/m/resolve/v1/config.json",
+ "Cf": "llama",
+ "St": "3000 bytes of list",
+ "Bp": "['Parcels', 'Ġto', 'ĠOslo']",
+ "Pd": "[[350, 0, 0, 0], [23, 264, 274, 380]]",
+ "At": "TokenizersBackend 386",
+ "Ct": "<|user|>Hi<|end|><|assistant|>",
+ "Sp": "['<|end|>', '<|pad|>', '<|user|>', '<|assistant|>', '<|system|>']",
+ "Am": "LlamaForCausalLM 261840",
+ "Sa": "sdpa",
+ "Te": "0.5 [0.88 0.12 0.  ]\n1 [0.71 0.26 0.04]\n2 [0.55 0.33 0.12]",
+ "Ds": "{'kg': Value('int64')}",
+ "Lo": "131072 instead of 16777216",
+ "Go": "[0.75, -0.25, -0.25, 0.75, -0.25, -0.25, -0.25, -0.25]",
+ "Me": "torch.Size([1000000, 1000000]) and no memory",
+ "Jb": "1.67 dollars for 40 minutes on an A100"
+}

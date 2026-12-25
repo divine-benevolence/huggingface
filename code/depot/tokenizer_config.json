@@ -1,0 +1,12 @@
+{
+  "backend": "tokenizers",
+  "eos_token": "<|end|>",
+  "extra_special_tokens": [
+    "<|user|>",
+    "<|assistant|>",
+    "<|system|>"
+  ],
+  "model_max_length": 1000000000000000019884624838656,
+  "pad_token": "<|pad|>",
+  "tokenizer_class": "TokenizersBackend"
+}

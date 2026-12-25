@@ -1,0 +1,14 @@
+short: Hugging Face
+brand: Hugging Face
+key: hf
+default_theme: day
+themes: [[day, Packing paper], [sepia, Sepia], [night, Night], [signature, Cardboard], [blueprint, Blueprint], [phosphor, Phosphor], [amber, Amber], [neon, Neon]]
+fonts: "https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Martian+Mono:wght@400;500;600&display=swap"
+prose_a: Lora
+prose_b: Onest
+prev: Previous
+next: Next
+ten_title: Told to a ten-year-old
+search_hint: "Search: safetensors, chat template, LoRA, GRPO…"
+glossary_url: /glossary
+colophon: "Set in Onest and Lora. Examples with an output below them were run with transformers 5.27.1, datasets 5.2, tokenizers 0.23, PEFT 0.22, TRL 1.20 and huggingface_hub 2.8 on an ordinary processor, mostly with a model of 261,840 weights that belongs to this guide. An independent guide, not affiliated with Hugging Face."

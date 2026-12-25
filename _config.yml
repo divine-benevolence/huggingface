@@ -1,0 +1,25 @@
+title: "Hugging Face"
+description: "The Hub and its libraries, from one folder of files to a trained, small and served model: safetensors, Xet, tokenizers, chat templates, transformers 5, datasets, PEFT, TRL, quantization, serving and Spaces. Every example runs offline on a model of one megabyte. With live labs, a film and a periodic table."
+baseurl: "/huggingface"
+url: "https://divine-benevolence.github.io"
+repo: "https://github.com/divine-benevolence/huggingface"
+edition: "December 2026"
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+plugins:
+  - jekyll-sitemap
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+include:
+  - README.md
+exclude:
+  - tools/
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - CLAUDE.md

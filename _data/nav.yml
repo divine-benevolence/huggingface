@@ -1,0 +1,45 @@
+- part: Start here
+  line: 0
+  pages:
+    - { title: Home, url: / }
+    - { title: The Big Picture, url: /big_picture }
+    - { title: "The Film", url: /video }
+    - { title: "The Periodic Table", url: /table }
+- part: The Hub
+  line: 1
+  pages:
+    - { n: 1, title: What the Hub is, url: /01_hub, tease: "Three million folders with a history, and one address for each." }
+    - { n: 2, title: What is in the box, url: /02_files, tease: "Six files make a model. What each one decides." }
+    - { n: 3, title: safetensors, url: /03_safetensors, tease: "Eight bytes, a list, and then only numbers." }
+    - { n: 4, title: "Moving large files", url: /04_moving, tease: "Cache, chunks, Xet and buckets. Why the second upload is so fast." }
+    - { n: 5, title: Choosing and trusting, url: /05_trust, tease: "Cards, licences, gates, and code that comes along." }
+- part: Using models
+  line: 2
+  pages:
+    - { n: 6, title: Tokenizers, url: /06_tokenizers, tease: "Train one in a second and see what it learns." }
+    - { n: 7, title: Chat templates, url: /07_chat, tease: "A few lines of Jinja between you and a silent error." }
+    - { n: 8, title: Loading a model, url: /08_models, tease: "Auto classes, dtype, device_map, and the code you should read." }
+    - { n: 9, title: Generating, url: /09_generate, tease: "Pick, append, repeat. Temperature, cache, stopping, streaming." }
+    - { n: 10, title: "Pipelines, embeddings and pictures", url: /10_pipelines, tease: "The other tasks, in three lines each." }
+- part: Data and training
+  line: 3
+  pages:
+    - { n: 11, title: Datasets, url: /11_datasets, tease: "Arrow, map, streaming: a terabyte on a laptop." }
+    - { n: 12, title: Trainer, url: /12_trainer, tease: "From plain text to an assistant in seven seconds." }
+    - { n: 13, title: LoRA with PEFT, url: /13_peft, tease: "Train a tenth of the weights, ship a small file." }
+    - { n: 14, title: "TRL: taste and reward", url: /14_trl, tease: "SFT, DPO and GRPO on one model, and a run that fails." }
+    - { n: 15, title: "Accelerate and many devices", url: /15_accelerate, tease: "The same loop on one processor or a hundred GPUs." }
+- part: Smaller, faster, outside
+  line: 4
+  pages:
+    - { n: 16, title: Quantization, url: /16_quantize, tease: "How far the depot shrinks before it gives wrong prices." }
+    - { n: 17, title: Serving, url: /17_serving, tease: "Your laptop, a rented GPU, or someone else's API." }
+    - { n: 18, title: "Spaces, Jobs and publishing", url: /18_publish, tease: "A demo, a computer by the minute, and a card people can use." }
+- part: Reference
+  line: 5
+  pages:
+    - { n: A, title: Which library for what, url: /a_which, tease: "Fourteen names and the question each one answers." }
+    - { n: B, title: "Version 5: what changed", url: /b_v5, tease: "Old tutorials, new names, and how to translate them." }
+    - { title: All labs, url: /labs }
+    - { title: Glossary, url: /glossary }
+    - { title: Sources & Further Reading, url: /sources }

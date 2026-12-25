@@ -1,0 +1,105 @@
+prelude: |
+  from box import DEPOT
+  from transformers import AutoModelForCausalLM, AutoTokenizer
+  tok = AutoTokenizer.from_pretrained(DEPOT)
+cats:
+  - { id: st, name: "A place: stores or computes" }
+  - { id: fi, name: "A file or format" }
+  - { id: to, name: "A tool you call" }
+  - { id: id, name: "An idea or setting" }
+  - { id: ru, name: "A rule: be careful" }
+groups:
+  - { name: Hub }
+  - { name: Box }
+  - { name: Moving }
+  - { name: Words }
+  - { name: Chat }
+  - { name: Model }
+  - { name: Choosing }
+  - { name: Tasks, d: "Other tasks" }
+  - { name: Data }
+  - { name: Training }
+  - { name: Teaching }
+  - { name: Devices }
+  - { name: Fewer bits }
+  - { name: Serving }
+  - { name: Show }
+els:
+  - {"s": "Re", "name": "Repository", "g": 0, "c": "st", "u": "/01_hub", "d": "A folder with a history, and an address: owner/name."}
+  - {"s": "Rv", "name": "Revision", "g": 0, "c": "st", "u": "/01_hub", "d": "Branch, tag or hash. Only the hash stays.", "x": "from huggingface_hub import hf_hub_url\nprint(hf_hub_url('o/m', 'config.json', revision='v1')[22:])"}
+  - {"s": "Bu", "name": "Bucket", "g": 0, "c": "st", "u": "/01_hub", "d": "Mutable storage without a history.", "y": "2026"}
+  - {"s": "Hf", "name": "hf", "g": 0, "c": "to", "u": "/01_hub", "d": "The command for everything on the Hub.", "y": "2025"}
+  - {"s": "Tk", "name": "Token", "g": 0, "c": "ru", "u": "/01_hub", "d": "A pass for programs. As narrow as possible."}
+  - {"s": "Li", "name": "Licence", "g": 0, "c": "ru", "u": "/05_trust", "d": "Decides what you may do. None means nothing."}
+  - {"s": "Ca", "name": "Card", "g": 0, "c": "ru", "u": "/05_trust", "d": "Origin, purpose, results, weaknesses."}
+  - {"s": "Ga", "name": "Gated model", "g": 0, "c": "ru", "u": "/05_trust", "d": "Consent first, then the download."}
+  - {"s": "Cf", "name": "config.json", "g": 1, "c": "fi", "u": "/02_files", "d": "The shape. model_type names the class.", "x": "import json\nprint(json.load(open(DEPOT + '/config.json'))['model_type'])"}
+  - {"s": "St", "name": "safetensors", "g": 1, "c": "fi", "u": "/03_safetensors", "d": "A list, then numbers. Nothing executable.", "y": "2022", "x": "import struct\nprint(struct.unpack('<Q', open(DEPOT + '/model.safetensors', 'rb').read(8))[0], 'bytes of list')"}
+  - {"s": "Ix", "name": "Index", "g": 1, "c": "fi", "u": "/02_files", "d": "Which tensor is in which part of a large model."}
+  - {"s": "Tj", "name": "tokenizer.json", "g": 1, "c": "fi", "u": "/02_files", "d": "Vocabulary, merges and rules in one file."}
+  - {"s": "Gc", "name": "generation_config", "g": 1, "c": "fi", "u": "/02_files", "d": "The maker's defaults for generating."}
+  - {"s": "Pk", "name": "Pickle", "g": 1, "c": "ru", "u": "/03_safetensors", "d": "Can run code on opening. Avoid it."}
+  - {"s": "Ch", "name": "Cache", "g": 2, "c": "st", "u": "/04_moving", "d": "Contents once, by hash; a folder of links per revision."}
+  - {"s": "Xe", "name": "Xet", "g": 2, "c": "st", "u": "/04_moving", "d": "Chunks of about 64 KB, each kept once.", "y": "2025"}
+  - {"s": "Sd", "name": "snapshot_download", "g": 2, "c": "to", "u": "/04_moving", "d": "The whole folder into the cache."}
+  - {"s": "Sy", "name": "hf sync", "g": 2, "c": "to", "u": "/04_moving", "d": "Only what has changed, to and from buckets."}
+  - {"s": "Of", "name": "Offline", "g": 2, "c": "ru", "u": "/04_moving", "d": "HF_HUB_OFFLINE=1: from the cache or not at all."}
+  - {"s": "Bp", "name": "BPE", "g": 3, "c": "id", "u": "/06_tokenizers", "d": "Join the most frequent pair, again and again.", "y": "2015", "x": "print(tok.tokenize('Parcels to Oslo'))"}
+  - {"s": "Pt", "name": "Pre-tokenizer", "g": 3, "c": "id", "u": "/06_tokenizers", "d": "The first rough cut. Digits are decided here."}
+  - {"s": "Pd", "name": "Padding", "g": 3, "c": "id", "u": "/06_tokenizers", "d": "Fill up. On the left for generating.", "x": "print(tok(['Oslo', '3 kg to Oslo'], padding=True).input_ids)"}
+  - {"s": "Ot", "name": "Offsets", "g": 3, "c": "id", "u": "/06_tokenizers", "d": "From which letters a token came."}
+  - {"s": "At", "name": "AutoTokenizer", "g": 3, "c": "to", "u": "/06_tokenizers", "d": "Picks the right backend by itself.", "x": "print(type(tok).__name__, len(tok))"}
+  - {"s": "Ct", "name": "Chat template", "g": 4, "c": "fi", "u": "/07_chat", "d": "Messages become the text from training.", "x": "print(tok.apply_chat_template([{'role': 'user', 'content': 'Hi'}], tokenize=False, add_generation_prompt=True))"}
+  - {"s": "Gp", "name": "Generation prompt", "g": 4, "c": "id", "u": "/07_chat", "d": "The marker: now the assistant speaks."}
+  - {"s": "To", "name": "Tools", "g": 4, "c": "id", "u": "/07_chat", "d": "Functions as a description in the prompt."}
+  - {"s": "Sp", "name": "Special tokens", "g": 4, "c": "id", "u": "/07_chat", "d": "What ordinary text cannot produce.", "x": "print(tok.all_special_tokens)"}
+  - {"s": "Am", "name": "AutoModel…", "g": 5, "c": "to", "u": "/08_models", "d": "Chooses class and head.", "x": "m = AutoModelForCausalLM.from_pretrained(DEPOT); print(type(m).__name__, m.num_parameters())"}
+  - {"s": "Dt", "name": "dtype", "g": 5, "c": "id", "u": "/08_models", "d": "By default the type from the file, since version 5."}
+  - {"s": "Sa", "name": "sdpa", "g": 5, "c": "id", "u": "/08_models", "d": "PyTorch's fast attention.", "x": "m = AutoModelForCausalLM.from_pretrained(DEPOT); print(m.config._attn_implementation)"}
+  - {"s": "Kn", "name": "kernels", "g": 5, "c": "to", "u": "/08_models", "d": "Optimized code for your chip, from the Hub.", "y": "2025"}
+  - {"s": "Tr", "name": "trust_remote_code", "g": 5, "c": "ru", "u": "/05_trust", "d": "Runs Python from the repository. Read it first."}
+  - {"s": "Gr", "name": "Greedy", "g": 6, "c": "id", "u": "/09_generate", "d": "Always the best one."}
+  - {"s": "Te", "name": "Temperature", "g": 6, "c": "id", "u": "/09_generate", "d": "Divides the scores.", "x": "import torch\ns = torch.tensor([3., 2., 0.])\nfor t in (.5, 1, 2): print(t, (s / t).softmax(0).numpy().round(2))"}
+  - {"s": "Tp", "name": "Top-p", "g": 6, "c": "id", "u": "/09_generate", "d": "The smallest group that together reaches p.", "y": "2019"}
+  - {"s": "Mp", "name": "Min-p", "g": 6, "c": "id", "u": "/09_generate", "d": "Everything with at least this share of the best.", "y": "2024"}
+  - {"s": "Kv", "name": "KV cache", "g": 6, "c": "id", "u": "/09_generate", "d": "Keeps what has been computed."}
+  - {"s": "Sc", "name": "Speculative decoding", "g": 6, "c": "id", "u": "/09_generate", "d": "A small one proposes, the large one checks.", "y": "2022"}
+  - {"s": "Pi", "name": "pipeline", "g": 7, "c": "to", "u": "/10_pipelines", "d": "A task in one line."}
+  - {"s": "Em", "name": "Embedding", "g": 7, "c": "id", "u": "/10_pipelines", "d": "A text as a point."}
+  - {"s": "Pr", "name": "AutoProcessor", "g": 7, "c": "to", "u": "/10_pipelines", "d": "The tokenizer for pictures and sound."}
+  - {"s": "Se", "name": "Sentence Transformers", "g": 7, "c": "to", "u": "/10_pipelines", "d": "Search and similarity."}
+  - {"s": "Df", "name": "Diffusers", "g": 7, "c": "to", "u": "/10_pipelines", "d": "Pictures and video.", "y": "2022"}
+  - {"s": "Ti", "name": "timm", "g": 7, "c": "to", "u": "/10_pipelines", "d": "More than a thousand vision models.", "y": "2019"}
+  - {"s": "Ds", "name": "Dataset", "g": 8, "c": "to", "u": "/11_datasets", "d": "A table that is mapped, not loaded.", "x": "from datasets import Dataset\nprint(Dataset.from_dict({'kg': [3, 5]}).features)"}
+  - {"s": "Mx", "name": "map", "g": 8, "c": "to", "u": "/11_datasets", "d": "A function over all rows, stored under its hash."}
+  - {"s": "Sr", "name": "Streaming", "g": 8, "c": "id", "u": "/11_datasets", "d": "Row by row, without a download."}
+  - {"s": "Pq", "name": "Parquet", "g": 8, "c": "fi", "u": "/11_datasets", "d": "Columns, compressed, readable in parts."}
+  - {"s": "Sq", "name": "SQL on hf://", "g": 8, "c": "to", "u": "/11_datasets", "d": "DuckDB and Polars read directly from the Hub."}
+  - {"s": "Tn", "name": "Trainer", "g": 9, "c": "to", "u": "/12_trainer", "d": "The loop with everything around it.", "y": "2020"}
+  - {"s": "Co", "name": "Collator", "g": 9, "c": "to", "u": "/12_trainer", "d": "Makes one batch out of many examples."}
+  - {"s": "Lm", "name": "−100", "g": 9, "c": "id", "u": "/12_trainer", "d": "This position does not count."}
+  - {"s": "Lo", "name": "LoRA", "g": 9, "c": "id", "u": "/13_peft", "d": "Two thin matrices beside the frozen weight.", "y": "2021", "x": "print(2 * 4096 * 16, 'instead of', 4096 ** 2)"}
+  - {"s": "Ql", "name": "QLoRA", "g": 9, "c": "id", "u": "/13_peft", "d": "The frozen part in 4 bits.", "y": "2023"}
+  - {"s": "Pe", "name": "PEFT", "g": 9, "c": "to", "u": "/13_peft", "d": "Adapters: train, save, swap, merge."}
+  - {"s": "Sf", "name": "SFT", "g": 10, "c": "id", "u": "/14_trl", "d": "Imitate good answers."}
+  - {"s": "Dp", "name": "DPO", "g": 10, "c": "id", "u": "/14_trl", "d": "This rather than that.", "y": "2023"}
+  - {"s": "Go", "name": "GRPO", "g": 10, "c": "id", "u": "/14_trl", "d": "Better than the average of the group.", "y": "2024", "x": "r = [1, 0, 0, 1, 0, 0, 0, 0]; m = sum(r) / 8\nprint([round(x - m, 2) for x in r])"}
+  - {"s": "Rw", "name": "Reward", "g": 10, "c": "ru", "u": "/14_trl", "d": "A program. What it does not check gets exploited."}
+  - {"s": "Tl", "name": "TRL", "g": 10, "c": "to", "u": "/14_trl", "d": "The trainers for all of these."}
+  - {"s": "Ac", "name": "Accelerate", "g": 11, "c": "to", "u": "/15_accelerate", "d": "Four lines from one device to many.", "y": "2021"}
+  - {"s": "Dm", "name": "device_map", "g": 11, "c": "id", "u": "/15_accelerate", "d": "Layers on GPU, main memory, disk."}
+  - {"s": "Me", "name": "meta", "g": 11, "c": "id", "u": "/15_accelerate", "d": "A model without memory.", "x": "import torch\nprint(torch.empty(10**6, 10**6, device='meta').shape, 'and no memory')"}
+  - {"s": "Fs", "name": "FSDP", "g": 11, "c": "id", "u": "/15_accelerate", "d": "Each GPU keeps a part."}
+  - {"s": "Bb", "name": "bitsandbytes", "g": 12, "c": "to", "u": "/16_quantize", "d": "8 and 4 bits while loading."}
+  - {"s": "Ao", "name": "torchao", "g": 12, "c": "to", "u": "/16_quantize", "d": "Quantization the PyTorch way."}
+  - {"s": "Gq", "name": "GPTQ, AWQ", "g": 12, "c": "id", "u": "/16_quantize", "d": "4 bits with calibration, for servers."}
+  - {"s": "Gg", "name": "GGUF", "g": 12, "c": "fi", "u": "/16_quantize", "d": "One file for llama.cpp.", "y": "2023"}
+  - {"s": "Ts", "name": "transformers serve", "g": 13, "c": "to", "u": "/17_serving", "d": "Any model behind an OpenAI-style address."}
+  - {"s": "Vl", "name": "vLLM", "g": 13, "c": "to", "u": "/17_serving", "d": "Throughput for many.", "y": "2023"}
+  - {"s": "Cb", "name": "Continuous batching", "g": 13, "c": "id", "u": "/17_serving", "d": "Out and in after every step.", "y": "2022"}
+  - {"s": "Ip", "name": "Inference Providers", "g": 13, "c": "st", "u": "/17_serving", "d": "Others run it, billed per token.", "y": "2025"}
+  - {"s": "Ie", "name": "Inference Endpoints", "g": 13, "c": "st", "u": "/17_serving", "d": "A machine of your own, by time."}
+  - {"s": "Sx", "name": "Space", "g": 14, "c": "st", "u": "/18_publish", "d": "An app that runs on the Hub."}
+  - {"s": "Gd", "name": "Gradio", "g": 14, "c": "to", "u": "/18_publish", "d": "From a function to a page."}
+  - {"s": "Zg", "name": "ZeroGPU", "g": 14, "c": "st", "u": "/18_publish", "d": "A GPU for seconds."}
+  - {"s": "Jb", "name": "Jobs", "g": 14, "c": "st", "u": "/18_publish", "d": "A computer by the minute.", "y": "2025", "x": "print(round(2.50 * 40 / 60, 2), 'dollars for 40 minutes on an A100')"}

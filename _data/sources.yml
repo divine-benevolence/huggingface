@@ -1,0 +1,71 @@
+hub-docs: {"title": "Hugging Face Hub documentation", "url": "https://huggingface.co/docs/hub", "by": "Hugging Face", "kind": "Documentation"}
+hub-buckets: {"title": "Storage Buckets", "url": "https://huggingface.co/docs/hub/storage-buckets", "by": "Hugging Face", "year": 2026, "kind": "Documentation"}
+xet-dedup: {"title": "Xet: deduplication", "url": "https://huggingface.co/docs/hub/xet/deduplication", "by": "Hugging Face", "year": 2026, "kind": "Documentation"}
+repo-limits: {"title": "Storage limits and recommendations", "url": "https://huggingface.co/docs/hub/storage-limits", "by": "Hugging Face", "year": 2026, "kind": "Documentation"}
+pickle-scan: {"title": "Pickle scanning", "url": "https://huggingface.co/docs/hub/security-pickle", "by": "Hugging Face", "kind": "Documentation"}
+model-cards: {"title": "Model cards", "url": "https://huggingface.co/docs/hub/model-cards", "by": "Hugging Face", "kind": "Documentation"}
+hub-zerogpu: {"title": "Spaces ZeroGPU", "url": "https://huggingface.co/docs/hub/spaces-zerogpu", "by": "Hugging Face", "year": 2026, "kind": "Documentation"}
+hub-jobs: {"title": "Jobs: pricing and billing", "url": "https://huggingface.co/docs/hub/jobs-pricing", "by": "Hugging Face", "year": 2026, "kind": "Documentation"}
+hf-cli: {"title": "The hf command line", "url": "https://huggingface.co/docs/huggingface_hub/guides/cli", "by": "Hugging Face", "year": 2026, "kind": "Documentation"}
+hfhub-migration: {"title": "Migrating to huggingface_hub v1.0", "url": "https://huggingface.co/docs/huggingface_hub/concepts/migration", "by": "Hugging Face", "year": 2025, "kind": "Documentation"}
+hfhub-v2: {"title": "huggingface_hub 2.0.0, release notes", "url": "https://newreleases.io/project/pypi/huggingface-hub/release/2.0.0", "by": "Hugging Face, via newreleases.io", "year": 2026, "kind": "Documentation"}
+tf-docs: {"title": "transformers documentation", "url": "https://huggingface.co/docs/transformers", "by": "Hugging Face", "kind": "Documentation"}
+tf-serve: {"title": "transformers serve", "url": "https://huggingface.co/docs/transformers/serve-cli/serving", "by": "Hugging Face", "year": 2026, "kind": "Documentation"}
+tf-migration: {"title": "Version 5 migration guide", "url": "https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md", "by": "Hugging Face", "year": 2026, "kind": "Documentation"}
+providers-docs: {"title": "Inference Providers", "url": "https://huggingface.co/docs/inference-providers", "by": "Hugging Face", "year": 2026, "kind": "Documentation"}
+providers-pricing: {"title": "Inference Providers: pricing and billing", "url": "https://huggingface.co/docs/inference-providers/pricing", "by": "Hugging Face", "year": 2026, "kind": "Documentation"}
+endpoints-docs: {"title": "Inference Endpoints", "url": "https://huggingface.co/docs/inference-endpoints", "by": "Hugging Face", "kind": "Documentation"}
+vllm-docs: {"title": "vLLM documentation", "url": "https://docs.vllm.ai/", "by": "vLLM project", "kind": "Documentation"}
+mcp-spec: {"title": "Model Context Protocol", "url": "https://modelcontextprotocol.io/", "kind": "Documentation"}
+duckdb: {"title": "DuckDB on the Hub", "url": "https://huggingface.co/docs/hub/datasets-duckdb", "by": "Hugging Face", "kind": "Documentation"}
+state-fall26: {"title": "State of Open Source on Hugging Face, fall 2026, as reported", "url": "https://fourweekmba.com/ai-hugging-face-hub-tops-3-million-models-up-50-since-2025/", "by": "FourWeekMBA", "year": 2026, "kind": "Articles and news"}
+tf-v5-blog: {"title": "Transformers v5: simple model definitions powering the AI ecosystem", "url": "https://huggingface.co/blog/transformers-v5", "by": "Hugging Face", "year": 2025, "kind": "Articles and news"}
+trl-v1: {"title": "TRL v1.0: post-training library built to move with the field", "url": "https://huggingface.co/blog/trl-v1", "by": "Hugging Face", "year": 2026, "kind": "Articles and news"}
+ggml-news: {"title": "ggml.ai joins Hugging Face", "url": "https://simonwillison.net/2026/Feb/20/ggmlai-joins-hugging-face/", "by": "Simon Willison", "year": 2026, "kind": "Articles and news"}
+parquet-cdc: {"title": "Parquet content-defined chunking", "url": "https://huggingface.co/blog/parquet-cdc", "by": "Hugging Face", "year": 2025, "kind": "Articles and news"}
+lora-regret: {"title": "LoRA Without Regret", "url": "https://thinkingmachines.ai/blog/lora/", "by": "Schulman and others, Thinking Machines", "year": 2025, "kind": "Articles and news"}
+osi-osaid: {"title": "The Open Source AI Definition", "url": "https://opensource.org/ai/open-source-ai-definition", "by": "Open Source Initiative", "year": 2024, "kind": "Articles and news"}
+bpe-paper: {"title": "Neural machine translation of rare words with subword units", "url": "https://arxiv.org/abs/1508.07909", "by": "Sennrich, Haddow, Birch", "year": 2015, "kind": "Papers"}
+digits-paper: {"title": "Tokenization counts: the impact of tokenization on arithmetic in frontier LLMs", "url": "https://arxiv.org/abs/2402.14903", "by": "Singh, Strouse", "year": 2024, "kind": "Papers"}
+holtzman: {"title": "The curious case of neural text degeneration", "url": "https://arxiv.org/abs/1904.09751", "by": "Holtzman and others", "year": 2019, "kind": "Papers", "note": "Top-p sampling."}
+minp: {"title": "Min-p sampling", "url": "https://arxiv.org/abs/2407.01082", "by": "Nguyen and others", "year": 2024, "kind": "Papers"}
+speculative: {"title": "Fast inference from transformers via speculative decoding", "url": "https://arxiv.org/abs/2211.17192", "by": "Leviathan, Kalman, Matias", "year": 2022, "kind": "Papers"}
+mteb: {"title": "MTEB: massive text embedding benchmark", "url": "https://arxiv.org/abs/2210.07316", "by": "Muennighoff and others", "year": 2022, "kind": "Papers"}
+vit-paper: {"title": "An image is worth 16x16 words", "url": "https://arxiv.org/abs/2010.11929", "by": "Dosovitskiy and others", "year": 2020, "kind": "Papers"}
+modernbert: {"title": "ModernBERT: smarter, better, faster, longer", "url": "https://arxiv.org/abs/2412.13663", "by": "Warner and others", "year": 2024, "kind": "Papers"}
+datasheets: {"title": "Datasheets for datasets", "url": "https://arxiv.org/abs/1803.09010", "by": "Gebru and others", "year": 2018, "kind": "Papers"}
+lora-paper: {"title": "LoRA: low-rank adaptation of large language models", "url": "https://arxiv.org/abs/2106.09685", "by": "Hu and others", "year": 2021, "kind": "Papers"}
+qlora-paper: {"title": "QLoRA: efficient finetuning of quantized LLMs", "url": "https://arxiv.org/abs/2305.14314", "by": "Dettmers and others", "year": 2023, "kind": "Papers"}
+dora-paper: {"title": "DoRA: weight-decomposed low-rank adaptation", "url": "https://arxiv.org/abs/2402.09353", "by": "Liu and others", "year": 2024, "kind": "Papers"}
+dpo-paper: {"title": "Direct preference optimization", "url": "https://arxiv.org/abs/2305.18290", "by": "Rafailov and others", "year": 2023, "kind": "Papers"}
+grpo-paper: {"title": "DeepSeekMath, which introduced GRPO", "url": "https://arxiv.org/abs/2402.03300", "by": "Shao and others", "year": 2024, "kind": "Papers"}
+dr-grpo: {"title": "Understanding R1-Zero-like training", "url": "https://arxiv.org/abs/2503.20783", "by": "Liu and others", "year": 2025, "kind": "Papers"}
+zero-paper: {"title": "ZeRO: memory optimizations toward training trillion parameter models", "url": "https://arxiv.org/abs/1910.02054", "by": "Rajbhandari and others", "year": 2019, "kind": "Papers"}
+gptq-paper: {"title": "GPTQ", "url": "https://arxiv.org/abs/2210.17323", "by": "Frantar and others", "year": 2022, "kind": "Papers"}
+awq-paper: {"title": "AWQ: activation-aware weight quantization", "url": "https://arxiv.org/abs/2306.00978", "by": "Lin and others", "year": 2023, "kind": "Papers"}
+orca-paper: {"title": "Orca: a distributed serving system for transformer-based generative models", "url": "https://www.usenix.org/conference/osdi22/presentation/yu", "by": "Yu and others", "year": 2022, "kind": "Papers", "note": "The origin of continuous batching."}
+fastcdc: {"title": "FastCDC: fast and efficient content-defined chunking", "url": "https://www.usenix.org/conference/atc16/technical-sessions/presentation/xia", "by": "Xia and others", "year": 2016, "kind": "Papers"}
+hfhub-repo: {"title": "huggingface_hub", "url": "https://github.com/huggingface/huggingface_hub", "by": "Hugging Face", "kind": "Repositories"}
+tf-repo: {"title": "transformers", "url": "https://github.com/huggingface/transformers", "by": "Hugging Face", "kind": "Repositories"}
+safetensors-repo: {"title": "safetensors, with the description of the format", "url": "https://github.com/huggingface/safetensors", "by": "Hugging Face", "kind": "Repositories"}
+tokenizers-repo: {"title": "tokenizers", "url": "https://github.com/huggingface/tokenizers", "by": "Hugging Face", "kind": "Repositories"}
+sentencepiece: {"title": "SentencePiece", "url": "https://github.com/google/sentencepiece", "by": "Google", "kind": "Repositories"}
+datasets-repo: {"title": "datasets", "url": "https://github.com/huggingface/datasets", "by": "Hugging Face", "kind": "Repositories"}
+arrow: {"title": "Apache Arrow", "url": "https://github.com/apache/arrow", "kind": "Repositories"}
+peft-repo: {"title": "PEFT", "url": "https://github.com/huggingface/peft", "by": "Hugging Face", "kind": "Repositories"}
+trl-repo: {"title": "TRL", "url": "https://github.com/huggingface/trl", "by": "Hugging Face", "kind": "Repositories"}
+accelerate-repo: {"title": "Accelerate", "url": "https://github.com/huggingface/accelerate", "by": "Hugging Face", "kind": "Repositories"}
+diffusers-repo: {"title": "Diffusers", "url": "https://github.com/huggingface/diffusers", "by": "Hugging Face", "kind": "Repositories"}
+timm-repo: {"title": "timm, PyTorch Image Models", "url": "https://github.com/huggingface/pytorch-image-models", "by": "Ross Wightman, Hugging Face", "kind": "Repositories"}
+sentence-tf: {"title": "Sentence Transformers", "url": "https://github.com/huggingface/sentence-transformers", "kind": "Repositories"}
+kernels-repo: {"title": "kernels", "url": "https://github.com/huggingface/kernels", "by": "Hugging Face", "kind": "Repositories"}
+attn-kernels: {"title": "Attention interface and kernels in transformers", "url": "https://huggingface.co/docs/transformers/attention_interface", "by": "Hugging Face", "kind": "Documentation"}
+lighteval-repo: {"title": "LightEval", "url": "https://github.com/huggingface/lighteval", "by": "Hugging Face", "kind": "Repositories"}
+smolagents-repo: {"title": "smolagents", "url": "https://github.com/huggingface/smolagents", "by": "Hugging Face", "kind": "Repositories"}
+gradio-repo: {"title": "Gradio", "url": "https://github.com/gradio-app/gradio", "by": "Hugging Face", "kind": "Repositories"}
+trackio: {"title": "Trackio", "url": "https://github.com/gradio-app/trackio", "by": "Hugging Face", "kind": "Repositories"}
+tgi-readme: {"title": "Text Generation Inference, with the notice on maintenance mode", "url": "https://github.com/huggingface/text-generation-inference", "by": "Hugging Face", "kind": "Repositories"}
+torchao-repo: {"title": "torchao", "url": "https://github.com/pytorch/ao", "by": "PyTorch", "kind": "Repositories"}
+bnb-repo: {"title": "bitsandbytes", "url": "https://github.com/bitsandbytes-foundation/bitsandbytes", "kind": "Repositories"}
+torch: {"title": "PyTorch", "url": "https://github.com/pytorch/pytorch", "kind": "Repositories"}
+jinja: {"title": "Jinja", "url": "https://github.com/pallets/jinja", "kind": "Repositories"}
