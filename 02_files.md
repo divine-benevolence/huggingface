@@ -32,6 +32,7 @@ c = json.loads(pathlib.Path(DEPOT, "config.json").read_text())
 print({k: c[k] for k in ("model_type", "hidden_size", "num_hidden_layers", "num_attention_heads", "num_key_value_heads", "vocab_size", "dtype")})
 ```
 ```text
+README.md                      578 bytes
 chat_template.jinja            157 bytes
 config.json                    716 bytes
 generation_config.json         105 bytes
@@ -41,7 +42,7 @@ tokenizer_config.json          266 bytes
 {'model_type': 'llama', 'hidden_size': 80, 'num_hidden_layers': 3, 'num_attention_heads': 4, 'num_key_value_heads': 2, 'vocab_size': 386, 'dtype': 'float32'}
 ```
 
-This is a complete model. With its files in a folder on your disk you can do everything that works with a folder on the Hub.
+This is a complete model: six files that programs read, and a README, the card that people read. With its files in a folder on your disk you can do everything that works with a folder on the Hub.
 
 ## The shape
 
