@@ -8,7 +8,7 @@ sum:
   - "Tools, system messages, pictures and thinking are passed as parameters of the template and look different for each model."
   - "On our model: with the template 100% right, without it 0%."
 near:
-  - { u: "agents/06_tools_and_function_calling", t: "Agents: Tools", w: "What is behind the `tools` parameter." }
+  - { u: "agents/06_tools_mcp_and_skills", t: "Agents: Tools", w: "What is behind the `tools` parameter." }
   - { u: "security/17_prompt_injection", t: "Security: Prompt injection", w: "What happens when a user writes the markers themselves." }
 quiz:
   - { q: "The model answers with a further question from the user. What is missing?", a: "`add_generation_prompt=True`. The text ends after your message, and the most likely continuation is another message." }

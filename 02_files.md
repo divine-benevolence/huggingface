@@ -8,7 +8,7 @@ sum:
   - "`chat_template.jinja`: how a conversation becomes one text."
   - "`generation_config.json`: when to stop and how to choose. `README.md`: the card, for people."
 near:
-  - { u: "export/04_exported_program", t: "Export", w: "The other way: a file that contains the computation as well." }
+  - { u: "export/03_exported_program", t: "Export", w: "The other way: a file that contains the computation as well." }
   - { u: "quantization/35_gguf_part1", t: "Quantization: GGUF", w: "The same six things in a single file." }
 quiz:
   - { q: "Where in this folder is the code that computes the model?", a: "Nowhere. The folder holds shape and numbers. The computation is in transformers, found by `model_type`. Only with custom code do Python files lie in the folder as well." }
