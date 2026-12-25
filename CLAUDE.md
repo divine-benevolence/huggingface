@@ -33,7 +33,7 @@ output into the page. Blocks that start with `# timed` run alone, and only the p
 
 - One idea carries the guide: a model is a parcel with a handful of files. One example too: `code/depot`, a Llama with 261,840 weights,
   made by `code/make_depot.py` in 80 seconds. If it is retrained, run `make_data.py` and the snippets again and check the prose numbers.
-- Examples run offline (`code/box.py` sets `HF_HUB_OFFLINE`). What needs the network, a GPU or an account stands without an output.
+- Examples run offline (`code/box.py` sets `HF_HUB_OFFLINE`). Blocks that begin with `# network` download pinned revisions; `run_snippets.py --offline` skips them.
 - Prices and limits of the services carry the date they were read. Not affiliated with Hugging Face: do not use its logo.
 - Identity: a parcel depot, packing paper and yellow, Onest and Lora.
 - 18 chapters and two appendices; numbers and order are in `_data/nav.yml`, words in `_data/glossary.yml`, the periodic table in

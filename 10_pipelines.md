@@ -34,7 +34,7 @@ many = talk([[{"role": "user", "content": f"{k} kg to Paris"}] for k in (1, 2, 3
 print([m[0]["generated_text"][-1]["content"] for m in many])
 ```
 ```text
-{'role': 'assistant', 'content': 'By plane, 1 days, 18 euros.'}
+{'role': 'assistant', 'content': 'By plane, 1 day, 18 euros.'}
 ['By train, 2 days, 7 euros.', 'By train, 2 days, 10 euros.', 'By train, 2 days, 13 euros.']
 ```
 
@@ -68,13 +68,43 @@ for name, v in (("mean of all tokens", (h * w).sum(1) / w.sum(1)), ("last token"
     v = torch.nn.functional.normalize(v - v.mean(0), dim=-1); print(name); print((v @ v.T).numpy().round(1))
 ```
 ```text
+mean of all tokens
+[[ 1. -1.  1. -1.]
+ [-1.  1. -1.  1.]
+ [ 1. -1.  1. -1.]
+ [-1.  1. -1.  1.]]
+last token
+[[ 1.  -0.8  0.2 -0.7]
+ [-0.8  1.  -0.6  0.7]
+ [ 0.2 -0.6  1.  -0.7]
+ [-0.7  0.7 -0.7  1. ]]
 ```
 
 The mean sorts by how the question is **worded**. The last token, where the model is about to answer, sorts by how the parcel **travels**. Both are right, for different purposes. Which summary is useful has to be decided in training, and that is what embedding models are for.
 
 <figure class="plate" data-fig="emb"><figcaption><b>The eight cities, placed by the last hidden state of the depot model</b> and flattened to two dimensions. Nobody told it which cities belong together; it had to find out in order to name the right vehicle.</figcaption></figure>
 
-Real embedding models are trained so that pairs belonging together lie close. `sentence-transformers` is the library for it:
+Real embedding models are trained so that pairs belonging together lie close. This one has 22 million weights and is still among the most downloaded models of the Hub:
+
+```python
+# network
+import torch
+from transformers import AutoModel, AutoTokenizer
+name, sha = "sentence-transformers/all-MiniLM-L6-v2", "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+m, tok = AutoModel.from_pretrained(name, revision=sha), AutoTokenizer.from_pretrained(name, revision=sha)
+s = ["Where is my parcel?", "Your shipment left the depot on Monday.", "My package has not arrived yet.", "The soup needs more salt."]
+x = tok(s, padding=True, return_tensors="pt")
+with torch.no_grad(): h = m(**x).last_hidden_state
+w = x.attention_mask[..., None]; v = torch.nn.functional.normalize((h * w).sum(1) / w.sum(1), dim=-1)                # this model was trained with the mean
+for t, a in zip(s[1:], (v[0] @ v[1:].T).tolist()): print(f"{a:5.2f}  {t}")
+```
+```text
+ 0.55  Your shipment left the depot on Monday.
+ 0.51  My package has not arrived yet.
+-0.02  The soup needs more salt.
+```
+
+`sentence-transformers` is the library for it. It knows for each model which summary and which prefix belong to it:
 
 ```python
 from sentence_transformers import SentenceTransformer

@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:01.300 --> 00:00:04.960
+There are more than three million models on the Hugging Face Hub.
+
+00:00:05.030 --> 00:00:08.170
+Most of them are far too big to really understand.
+
+00:00:08.690 --> 00:00:11.980
+So I made one that isn't. It's one megabyte, and it works at a parcel depot.
+
+00:00:12.510 --> 00:00:13.714
+Let's teach it something.
+
+00:00:15.314 --> 00:00:17.424
+Here's what you get when you download a model.
+
+00:00:17.844 --> 00:00:22.733
+A config, which is the shape. The weights, which are just numbers. A tokenizer.
+
+00:00:22.733 --> 00:00:26.694
+A chat template. A note on when to stop. And a card, for people.
+
+00:00:27.144 --> 00:00:32.300
+That's it. A model with four hundred billion weights is packed the same way.
+
+00:00:33.900 --> 00:00:37.350
+At this point, our model has only read notes from the depot.
+
+00:00:37.630 --> 00:00:41.750
+It knows that parcels to Oslo go by ship, and what the ship costs.
+
+00:00:42.260 --> 00:00:45.190
+But ask it a question, and it just rambles on.
+
+00:00:45.620 --> 00:00:49.129
+I asked it ninety-six questions. It got zero right.
+
+00:00:50.729 --> 00:00:54.269
+So we show it examples. A question, and a good answer.
+
+00:00:54.589 --> 00:00:57.449
+For the first thirty steps, almost nothing happens.
+
+00:00:57.709 --> 00:01:02.518
+Then it clicks. After a hundred steps, ninety-nine percent of the answers are
+
+00:01:02.518 --> 00:01:03.829
+right, word for word.
+
+00:01:04.299 --> 00:01:07.027
+That took a few seconds, on a normal processor.
+
+00:01:08.627 --> 00:01:10.237
+Next, a bad habit.
+
+00:01:10.357 --> 00:01:14.875
+Say half of the examples end with a sentence nobody needs, like, the ship left
+
+00:01:14.875 --> 00:01:16.787
+on time. The model picks that up.
+
+00:01:17.087 --> 00:01:21.227
+To get rid of it, we show pairs. This answer, rather than that one.
+
+00:01:21.477 --> 00:01:26.212
+The method is called DPO, and thirty steps are enough. From forty-nine percent,
+
+00:01:26.212 --> 00:01:27.531
+down to less than one.
+
+00:01:29.131 --> 00:01:31.281
+The third way of teaching is the strange one.
+
+00:01:31.581 --> 00:01:36.208
+Nobody shows the model anything. It writes eight answers to the same question,
+
+00:01:36.208 --> 00:01:38.581
+and a tiny program says right, or wrong.
+
+00:01:38.911 --> 00:01:42.411
+Whatever beats the average of the eight becomes a little more likely.
+
+00:01:42.721 --> 00:01:46.205
+That's GRPO. It's how reasoning models are trained.
+
+00:01:47.805 --> 00:01:52.507
+And it works. From about a quarter of the draws being right, to sixty-four
+
+00:01:52.507 --> 00:01:53.015
+percent.
+
+00:01:53.495 --> 00:01:55.675
+But look at what happens if I start too early.
+
+00:01:56.075 --> 00:01:59.695
+Same recipe. This time the model hardly ever gets one right.
+
+00:02:00.095 --> 00:02:03.553
+All eight attempts get zero points, nobody is better than the average, and
+
+00:02:03.553 --> 00:02:04.955
+there's nothing to learn from.
+
+00:02:05.315 --> 00:02:08.974
+So if your reinforcement learning does nothing, check that first.
+
+00:02:10.574 --> 00:02:12.134
+Now for my favorite mistake.
+
+00:02:12.364 --> 00:02:16.725
+Same model, same ninety-six questions. The only thing I change is the format
+
+00:02:16.725 --> 00:02:17.414
+around them.
+
+00:02:17.734 --> 00:02:22.434
+With the model's own chat template, every single answer is right.
+
+00:02:22.734 --> 00:02:26.897
+With a homemade one, that looks perfectly fine, zero. And there's no error
+
+00:02:26.897 --> 00:02:27.347
+message.
+
+00:02:28.947 --> 00:02:33.447
+Last step. We make it smaller, by storing every weight with fewer bits.
+
+00:02:33.797 --> 00:02:38.507
+Eight bits, and all the prices are right. Six. Four. Still all right.
+
+00:02:39.007 --> 00:02:41.727
+Then at two bits, it falls off a cliff. Two percent.
+
+00:02:41.997 --> 00:02:45.966
+You can't guess where that edge is. You have to look for it.
+
+00:02:47.566 --> 00:02:51.426
+And then it goes back on the shelf, with a card that also says what it can't do.
+
+00:02:51.736 --> 00:02:55.588
+Ask it about a ninth city, and it will give you a wrong price with total
+
+00:02:55.588 --> 00:02:56.176
+confidence.
+
+00:02:56.626 --> 00:03:00.516
+Everything you've just seen is in the guide, and it all runs on a laptop.
+
+00:03:00.886 --> 00:03:01.798
+Thanks for watching.

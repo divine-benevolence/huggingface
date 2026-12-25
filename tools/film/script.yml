@@ -1,0 +1,41 @@
+title: Teaching a one-megabyte model
+voice: alba
+pace: 0.9
+look: { bk: ".2", bg: "#FBF3E0", ink: "#241A0C", dim: "#7A6A50", acc: "#B86A00", good: "#0E7268", bad: "#B23A1E", panel: "#FFFFFF", head: "Onest", mono: "Martian Mono" }
+scenes:
+  - h: Three million parcels
+    shot: shelf
+    say: ["There are more than three million models on the Hugging Face Hub.", "Most of them are far too big to really understand.", "So I made one that isn't. It's one megabyte, and it works at a parcel depot.", "Let's teach it something."]
+    show: [{ at: 2, title: "Teaching a one-megabyte model", s: "Every number comes from a real run" }]
+  - h: What's in the box
+    shot: openbox
+    say: ["Here's what you get when you download a model.", "A config, which is the shape. The weights, which are just numbers. A tokenizer. A chat template. A note on when to stop. And a card, for people.", "That's it. A model with four hundred billion weights is packed the same way."]
+    show: [{ at: 1, big: "261,840", s: "weights in this one" }]
+  - h: It knows, but it can't answer
+    say: ["At this point, our model has only read notes from the depot.", "It knows that parcels to Oslo go by ship, and what the ship costs.", "But ask it a question, and it just rambles on.", "I asked it ninety-six questions. It got zero right."]
+    show: [{ at: 0, code: "Parcels to Oslo go by ship.\nThe ship costs 2 euros per kg.\n5 kg by plane: 4 + 5 x 7 = 39 euros.\nLodz is waiting for 9 kg." }, { at: 3, big: "0 of 96", s: "answers right", c: bad }]
+  - h: Show it how
+    say: ["So we show it examples. A question, and a good answer.", "For the first thirty steps, almost nothing happens.", "Then it clicks. After a hundred steps, ninety-nine percent of the answers are right, word for word.", "That took a few seconds, on a normal processor."]
+    show: [{ at: 0, code: "trainer = SFTTrainer(\n    model=m,\n    train_dataset=questions_and_answers,\n    args=SFTConfig(max_steps=100))\ntrainer.train()" }, { at: 1, plot: [[0, 0], [5, 0], [10, 0], [20, 0], [30, 2]], xmax: 100, xl: "steps", yl: "answers right, %" }, { at: 2, plot: [[0, 0], [5, 0], [10, 0], [20, 0], [30, 2], [40, 32], [60, 31], [100, 99]], xmax: 100, xl: "steps", yl: "answers right, %" }]
+  - h: Breaking a habit
+    shot: belt
+    say: ["Next, a bad habit.", "Say half of the examples end with a sentence nobody needs, like, the ship left on time. The model picks that up.", "To get rid of it, we show pairs. This answer, rather than that one.", "The method is called DPO, and thirty steps are enough. From forty-nine percent, down to less than one."]
+    show: [{ at: 1, big: "49%", s: "of the answers chatter" }, { at: 3, big: "0.5%", s: "after 30 steps of DPO" }]
+  - h: Only right or wrong
+    shot: eight
+    say: ["The third way of teaching is the strange one.", "Nobody shows the model anything. It writes eight answers to the same question, and a tiny program says right, or wrong.", "Whatever beats the average of the eight becomes a little more likely.", "That's GRPO. It's how reasoning models are trained."]
+    show: [{ at: 1, big: "8", s: "attempts per question" }]
+  - h: A run that fails
+    say: ["And it works. From about a quarter of the draws being right, to sixty-four percent.", "But look at what happens if I start too early.", "Same recipe. This time the model hardly ever gets one right.", "All eight attempts get zero points, nobody is better than the average, and there's nothing to learn from.", "So if your reinforcement learning does nothing, check that first."]
+    show: [{ at: 0, plot: [[10, 30.3], [20, 24.7], [30, 29.4], [40, 36.2], [50, 40.3], [60, 35.6], [70, 52.8], [80, 53.7], [90, 54.7], [100, 50.9], [110, 60.3], [120, 64.4]], xmax: 120, xl: "steps", yl: "draws right, %" }, { at: 1, plot: [[10, 30.3], [20, 24.7], [30, 29.4], [40, 36.2], [50, 40.3], [60, 35.6], [70, 52.8], [80, 53.7], [90, 54.7], [100, 50.9], [110, 60.3], [120, 64.4]], plot2: [[10, 0.3], [20, 0.6], [30, 1.3], [40, 0.3], [50, 1.9], [60, 0.3], [70, 0.3], [80, 0.9], [90, 0.3], [100, 0.3], [110, 0.9], [120, 0]], names: ["started after 80 steps", "started after 30"], xmax: 120, xl: "steps", yl: "draws right, %" }]
+  - h: The silent mistake
+    say: ["Now for my favorite mistake.", "Same model, same ninety-six questions. The only thing I change is the format around them.", "With the model's own chat template, every single answer is right.", "With a homemade one, that looks perfectly fine, zero. And there's no error message."]
+    show: [{ at: 1, code: "<|user|>3 kg to Oslo<|end|><|assistant|>\n\nUser: 3 kg to Oslo\nAssistant:" }, { at: 2, bars: [["Its own template", 96, good]], max: 96, unit: " of 96" }, { at: 3, bars: [["Its own template", 96, good], ["Homemade", 0, bad]], max: 96, unit: " of 96" }]
+  - h: Make it smaller
+    shot: scale
+    say: ["Last step. We make it smaller, by storing every weight with fewer bits.", "Eight bits, and all the prices are right. Six. Four. Still all right.", "Then at two bits, it falls off a cliff. Two percent.", "You can't guess where that edge is. You have to look for it."]
+    show: [{ at: 1, big: "8 → 4 bits", s: "every price still right" }, { at: 2, big: "2 bits", s: "2% right" }]
+  - h: Back on the shelf
+    shot: shelf
+    say: ["And then it goes back on the shelf, with a card that also says what it can't do.", "Ask it about a ninth city, and it will give you a wrong price with total confidence.", "Everything you've just seen is in the guide, and it all runs on a laptop.", "Thanks for watching."]
+    show: [{ at: 2, title: "Hugging Face, the guide", s: "divine-benevolence.github.io/huggingface" }]

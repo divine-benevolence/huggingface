@@ -53,6 +53,25 @@ By train, 2 days, 31 euros.
 
 `generate` does the same, only with everything that you would otherwise forget.
 
+The same with a model from the Hub. SmolLM2 with 135 million weights is one of the smallest that can hold a conversation:
+
+```python
+# network
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+name, sha = "HuggingFaceTB/SmolLM2-135M-Instruct", "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+m, tok = AutoModelForCausalLM.from_pretrained(name, revision=sha), AutoTokenizer.from_pretrained(name, revision=sha)
+x = tok.apply_chat_template([{"role": "user", "content": "In one sentence: what does a parcel depot do?"}], add_generation_prompt=True, return_tensors="pt", return_dict=True)
+y = m.generate(**x, max_new_tokens=60, do_sample=False); print(tok.decode(y[0, x["input_ids"].shape[1]:], skip_special_tokens=True))
+print(m.dtype, f"{m.num_parameters() / 1e6:.0f} million weights, {m.get_memory_footprint() / 2 ** 20:.0f} MB;", "defaults:", {k: v for k, v in m.generation_config.to_diff_dict().items() if k in ("temperature", "top_p", "top_k", "do_sample")})
+```
+```text
+A parcel depot is a small, family-owned business that provides essential items to families in need, often in exchange for donations or services.
+torch.bfloat16 135 million weights, 257 MB; defaults: {}
+```
+
+A fluent, friendly sentence, and it is wrong: a parcel depot does nothing of the kind. Our model with 262 thousand weights knows more about it, and nothing else. Size buys breadth and good grammar; being right about your own subject comes from data. The second line shows that this model brings along no advice for drawing lots, so greedy it is.
+
 ## Shaping the lottery
 
 | Parameter | Effect | Typical |
@@ -76,11 +95,11 @@ for name, k in (("greedy", dict(do_sample=False)), ("temperature 0.7", dict(do_s
     for t in tok.decode(y, skip_special_tokens=True): print(f"{name:18}", t)
 ```
 ```text
-greedy             Today 5 kg went to Oslo by ship for 14 euros. Today 12 kg
-temperature 0.7    Today 5 kg went to Vienna by train for 19 euros. The train needs 2 days
+greedy             Today 5 kg went to Lodz by truck for 9 euros. Parcels to Oslo go by ship
+temperature 0.7    Today 5 kg went to Essen by truck for 9 euros. The ship costs 2 euros per
 temperature 0.7    Today 5 kg went to Vienna by train for 19 euros. Today 11 kg
-temperature 2      Today 5 kg went to Essen by truck 5 euros. Paris by[, 7 kg:
-temperature 2      Today 5 kg went to Vienna by kg by train: 4 needs 1 days, 3
+temperature 2      Today 5 kg went to Essen by ship 14 euros. The ship costs 2 euros per
+temperature 2      Today 5 kg went to Vienna by kg by train for 17 euros. The left10
 2, but min_p 0.1   Today 5 kg went to Essen by truck for 9 euros. The ship costs 2 euros per
 2, but min_p 0.1   Today 5 kg went to Vienna by train for 19 euros. The ship costs 2 euros
 ```
@@ -103,8 +122,8 @@ y = m.generate(**x, do_sample=False, stop_strings=["days"], tokenizer=tok, max_n
 print("defaults of this model:", m.generation_config.to_diff_dict())
 ```
 ```text
-By plane, 1 days, 53 euros.
-By plane, 1 days
+By plane, 1 day, 53 euros.
+By plane, 1 day, 53 euros.<|end|>
 defaults of this model: {'max_new_tokens': 32, 'pad_token_id': 0, 'eos_token_id': 1, 'transformers_version': '5.27.1'}
 ```
 

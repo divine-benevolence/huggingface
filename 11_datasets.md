@@ -46,10 +46,18 @@ A row is a dictionary, a slice is a dictionary of lists. The types are fixed: `i
 From the Hub it is one line, and with one word more nothing is downloaded:
 
 ```python
+# network
 from datasets import load_dataset
-ds = load_dataset("HuggingFaceFW/fineweb-edu", "sample-10BT", split="train", streaming=True)
-for row in ds.take(3): print(row["text"][:80])
+ds = load_dataset("HuggingFaceFW/fineweb-edu", "sample-10BT", split="train", streaming=True, revision="87f0914")
+for row in ds.take(3): print(row["score"], row["token_count"], repr(row["text"][:70]))
 ```
+```text
+2.75 845 'The Independent Jane\nFor all the love, romance and scandal in Jane Aus'
+2.5625 1055 'Taking Play Seriously\nBy ROBIN MARANTZ HENIG\nPublished: February 17, 2'
+3.125 136 'How do you get HIV?\nHIV can be passed on when infected bodily fluid, s'
+```
+
+That subset holds ten billion tokens. Three rows were enough, so only a part of the first file was read.
 
 ## Mapped, not loaded
 

@@ -1,0 +1,56 @@
+{
+ "title": "Teaching a one-megabyte model",
+ "seconds": 185,
+ "scenes": [
+  {
+   "start": 0.0,
+   "h": "Three million parcels",
+   "text": "There are more than three million models on the Hugging Face Hub. Most of them are far too big to really understand. So I made one that isn't. It's one megabyte, and it works at a parcel depot. Let's teach it something."
+  },
+  {
+   "start": 14.61,
+   "h": "What's in the box",
+   "text": "Here's what you get when you download a model. A config, which is the shape. The weights, which are just numbers. A tokenizer. A chat template. A note on when to stop. And a card, for people. That's it. A model with four hundred billion weights is packed the same way."
+  },
+  {
+   "start": 33.2,
+   "h": "It knows, but it can't answer",
+   "text": "At this point, our model has only read notes from the depot. It knows that parcels to Oslo go by ship, and what the ship costs. But ask it a question, and it just rambles on. I asked it ninety-six questions. It got zero right."
+  },
+  {
+   "start": 50.03,
+   "h": "Show it how",
+   "text": "So we show it examples. A question, and a good answer. For the first thirty steps, almost nothing happens. Then it clicks. After a hundred steps, ninety-nine percent of the answers are right, word for word. That took a few seconds, on a normal processor."
+  },
+  {
+   "start": 67.93,
+   "h": "Breaking a habit",
+   "text": "Next, a bad habit. Say half of the examples end with a sentence nobody needs, like, the ship left on time. The model picks that up. To get rid of it, we show pairs. This answer, rather than that one. The method is called DPO, and thirty steps are enough. From forty-nine percent, down to less than one."
+  },
+  {
+   "start": 88.43,
+   "h": "Only right or wrong",
+   "text": "The third way of teaching is the strange one. Nobody shows the model anything. It writes eight answers to the same question, and a tiny program says right, or wrong. Whatever beats the average of the eight becomes a little more likely. That's GRPO. It's how reasoning models are trained."
+  },
+  {
+   "start": 107.11,
+   "h": "A run that fails",
+   "text": "And it works. From about a quarter of the draws being right, to sixty-four percent. But look at what happens if I start too early. Same recipe. This time the model hardly ever gets one right. All eight attempts get zero points, nobody is better than the average, and there's nothing to learn from. So if your reinforcement learning does nothing, check that first."
+  },
+  {
+   "start": 129.87,
+   "h": "The silent mistake",
+   "text": "Now for my favorite mistake. Same model, same ninety-six questions. The only thing I change is the format around them. With the model's own chat template, every single answer is right. With a homemade one, that looks perfectly fine, zero. And there's no error message."
+  },
+  {
+   "start": 148.25,
+   "h": "Make it smaller",
+   "text": "Last step. We make it smaller, by storing every weight with fewer bits. Eight bits, and all the prices are right. Six. Four. Still all right. Then at two bits, it falls off a cliff. Two percent. You can't guess where that edge is. You have to look for it."
+  },
+  {
+   "start": 166.87,
+   "h": "Back on the shelf",
+   "text": "And then it goes back on the shelf, with a card that also says what it can't do. Ask it about a ninth city, and it will give you a wrong price with total confidence. Everything you've just seen is in the guide, and it all runs on a laptop. Thanks for watching."
+  }
+ ]
+}

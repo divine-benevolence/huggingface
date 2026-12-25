@@ -33,17 +33,39 @@ At the end of November 2026 the Hub held more than three million public models, 
 ```python
 from huggingface_hub import hf_hub_url
 print(hf_hub_url("HuggingFaceTB/SmolLM3-3B", "config.json"))
-print(hf_hub_url("HuggingFaceFW/fineweb-edu", "README.md", repo_type="dataset", revision="v1.4.0"))
+print(hf_hub_url("HuggingFaceFW/fineweb-edu", "README.md", repo_type="dataset", revision="87f0914"))
 ```
 ```text
 https://huggingface.co/HuggingFaceTB/SmolLM3-3B/resolve/main/config.json
-https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/resolve/v1.4.0/README.md
+https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/resolve/87f0914/README.md
 ```
 
-These are ordinary web addresses. `resolve` delivers the file itself, `blob` the page that shows it. A **revision** is a branch (`main`), a tag (`v1.4.0`) or a commit hash. If you leave it out, you get `main` in its present state.
+Behind the second one is a page of text, behind the first 1,915 bytes of JSON. What else is in that folder, in exactly one state of it?
 
 ```python
-AutoModelForCausalLM.from_pretrained("HuggingFaceTB/SmolLM3-3B", revision="a07cc9a")      # exactly this state, today and in three years
+# network
+from huggingface_hub import HfApi
+info = HfApi().model_info("HuggingFaceTB/SmolLM3-3B", revision="fcdab600285a1a9288ed2b08a38e2499bb9cca79", files_metadata=True)
+for f in info.siblings:
+    if f.size > 1800 and not f.rfilename.endswith(".ipynb"): print(f"{f.rfilename:34}{f.size:>16,}")
+print(info.card_data.license, "|", info.pipeline_tag, "|", info.library_name)
+```
+```text
+README.md                                   17,452
+chat_template.jinja                          5,572
+config.json                                  1,915
+model-00001-of-00002.safetensors     4,966,315,264
+model-00002-of-00002.safetensors     1,183,919,744
+model.safetensors.index.json                26,899
+tokenizer.json                          17,208,819
+tokenizer_config.json                       50,387
+apache-2.0 | text-generation | transformers
+```
+
+These are ordinary web addresses. `resolve` delivers the file itself, `blob` the page that shows it. A **revision** is a branch (`main`), a tag (`v1.0`) or a commit hash. If you leave it out, you get `main` in its present state.
+
+```python
+AutoModelForCausalLM.from_pretrained("HuggingFaceTB/SmolLM3-3B", revision="fcdab600285a1a9288ed2b08a38e2499bb9cca79")
 ```
 
 <div class="pitfall" markdown="1">

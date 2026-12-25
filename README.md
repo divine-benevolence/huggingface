@@ -18,7 +18,7 @@ bodyclass: is-home no-terms
 
 Every example with an output below it was run, with transformers 5.27.1, PEFT 0.22 and TRL 1.20, on an ordinary processor. For this there is a small model of our own: a Llama with 261,840 weights that knows eight cities, four vehicles and their prices. Because all right answers are known, everything can be measured: what a wrong template costs, which rank LoRA needs, at how many bits the prices tip over. It takes 80 seconds to train.
 
-What needs a large model, a GPU or an account is described and stands without an output. Prices and limits of the services are from the official documentation of December 2026 and will change.
+A few examples fetch a small model or a few rows from the Hub, always at a fixed revision. What needs a large model, a GPU or an account is described and stands without an output. Prices and limits of the services are from the official documentation of December 2026 and will change.
 
 This is an independent guide. It is not affiliated with Hugging Face.
 

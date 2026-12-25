@@ -44,7 +44,7 @@ file 1050368 bytes, list 3000 bytes, 29 tensors, note: {'format': 'pt'}
 model.embed_tokens.weight                  {'dtype': 'F32', 'shape': [386, 80], 'data_offsets': [0, 123520]}
 model.layers.0.input_layernorm.weight      {'dtype': 'F32', 'shape': [80], 'data_offsets': [123520, 123840]}
 model.layers.0.mlp.down_proj.weight        {'dtype': 'F32', 'shape': [80, 240], 'data_offsets': [123840, 200640]}
-the last norm: [1.3617775 1.2470995 1.2959248 1.2527833]
+the last norm: [1.3583051 1.1993791 1.2388862 1.2337054]
 ```
 
 <div class="lab" data-lab="header"></div>
@@ -87,10 +87,16 @@ Mapping means: the file becomes part of the address space, and the operating sys
 - **Look into a model on the Hub without downloading it.** `huggingface_hub` has a function that fetches just the list:
 
 ```python
+# network
 from huggingface_hub import get_safetensors_metadata
-m = get_safetensors_metadata("HuggingFaceTB/SmolLM3-3B")
-print(m.parameter_count)                                    # by data type
+m = get_safetensors_metadata("HuggingFaceTB/SmolLM3-3B", revision="fcdab600285a1a9288ed2b08a38e2499bb9cca79")
+print(m.parameter_count, "in", len(m.files_metadata), "files and", sum(len(f.tensors) for f in m.files_metadata.values()), "tensors")
 ```
+```text
+{'BF16': 3075098624} in 2 files and 326 tensors
+```
+
+  Three billion weights counted, and only the two lists were transferred, a few dozen kilobytes instead of 6 GB.
 
 - **Rename, merge, cut.** The names are ordinary dictionary keys. Merging a LoRA, taking out a layer or converting a type is a loop over them.
 - **Check.** Two files with the same content have the same hash if the order is the same. `save_file` sorts, so this is reliable.

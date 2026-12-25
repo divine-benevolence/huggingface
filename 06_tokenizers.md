@@ -46,6 +46,27 @@ Parcels to Essen go by truck. | 9 kg by plane: 4 + 9 x 7 = 67 euros.
 
 Every text can be encoded, even with characters that were never seen, because at the bottom lie the 256 bytes. A word from the training text is one token. A foreign one falls into pieces. (`Ġ` is how byte-level tokenizers write a space; here it is shown as `_`.)
 
+A large vocabulary, learned from the web, shows the same effect between languages:
+
+```python
+# network
+from transformers import AutoTokenizer
+tok = AutoTokenizer.from_pretrained("HuggingFaceTB/SmolLM2-135M-Instruct", revision="12fd25f77366fa6b3b4b768ec3050bf629380bac")
+for name, s in (("English", "Where is my parcel?"), ("German", "Wo ist mein Paket?"), ("Hindi", "मेरा पार्सल कहाँ है?"), ("Thai", "พัสดุของฉันอยู่ที่ไหน"), ("a number", "1234567890")):
+    n = len(tok(s).input_ids); print(f"{name:9} {len(s):3} characters  {n:3} tokens")
+print(len(tok), "tokens in the vocabulary")
+```
+```text
+English    19 characters    5 tokens
+German     18 characters    8 tokens
+Hindi      20 characters   23 tokens
+Thai       21 characters   42 tokens
+a number   10 characters   10 tokens
+49152 tokens in the vocabulary
+```
+
+The question is the same, the bill is not. Models priced per token cost several times as much in some languages, and their context fills up sooner. Newer models for many languages have vocabularies of 150,000 to 260,000 tokens for this reason.
+
 <figure class="plate" data-fig="vocab"><figcaption><b>Characters per token, against the size of the vocabulary.</b> Measured on notes that were not used for training. The depot has few words, so the curve soon becomes flat. For ordinary language it keeps on rising to 100,000 and more.</figcaption></figure>
 
 ## The four stations
@@ -88,8 +109,8 @@ print(tok.decode(b.input_ids, skip_special_tokens=True))                   # one
 e = tok("Parcel to Vienna", return_offsets_mapping=True); print(e.tokens(), e["offset_mapping"])
 ```
 ```text
-tensor([[ 23, 264, 275, 380,   0,   0,   0,   0],
-        [306, 275, 379,  16, 225,  21,  21, 264]])
+tensor([[ 23, 264, 274, 380,   0,   0,   0,   0],
+        [306, 274, 379,  16, 225,  21,  21, 264]])
 tensor([[1, 1, 1, 1, 0, 0, 0, 0],
         [1, 1, 1, 1, 1, 1, 1, 1]])
 ['3 kg to Oslo', 'Parcel to Vienna, 11 kg']
